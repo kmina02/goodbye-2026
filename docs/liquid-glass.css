@@ -410,8 +410,13 @@ body { font-size:15px; -webkit-text-size-adjust:100%; }
 .collection-title, .room-caption h2 { font-weight:400; }
 textarea { font-size:16px; line-height:1.8; }
 .small-caption, .collection-description { font-size:14px; }
-.brand-mark { background:radial-gradient(circle at 30% 20%,#fff,#eadcfb9c 25%,#a27bc789 65%,#dac5ed90); }
-.brand-mark::after { background:#eee2ff94; }
+/* Reuse the favicon artwork so the brand orb always has the same purple glass. */
+.brand-mark {
+  background:url('favicon.svg') center / 118% 118% no-repeat;
+  border:0;
+  box-shadow:0 4px 10px #78509d2c;
+}
+.brand-mark::after { content:none; }
 
 /* Phone layout: full-width scene, comfortable touch controls and a scrollable sheet. */
 @media (max-width:720px) {
