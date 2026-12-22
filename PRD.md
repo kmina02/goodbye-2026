@@ -1,6 +1,6 @@
 # Goodbye, 2026 — 제품 요구사항 및 개발 가이드
 
-- 문서 버전: 2.1
+- 문서 버전: 2.2
 - 최종 수정: 2026-12-22
 - 상태: 개발 기준안. 앱 구현 및 패키지 설치 전 단계
 - 대상: 기획자, 디자이너, 개발자 및 개발 보조 에이전트
@@ -17,7 +17,25 @@
 - 두 자료와 이 문서가 충돌하면 제품·개발 기준은 이 문서를 따른다. 사용자의 후속 명시적 지시는 문서보다 우선한다.
 - 아래 스택과 디렉터리는 앞으로 구현할 기준이며, 현재 설치되거나 구현된 기능을 의미하지 않는다.
 
-## 질문 구성 변경 — v2.1 (현재 기준)
+## 최종 질문 구성 — v2.2 (현재 기준)
+
+- 사용자 승인 최종 10문항을 그대로 사용한다. 질문 원문은 `docs/memory-room.html`의 QUESTIONS가 실행 기준이며 아래 목록과 일치해야 한다.
+- 10개를 모두 작성하면 PDF를 제공한다. 안내 문구·진행률·질문 번호·2026 보관함은 모두 10개 기준이다. 보관함은 숫자별 3/2/3/2개 슬롯이다.
+- 질문 자체가 변경되었으므로 이전 답변을 새 질문에 자동 이식하지 않는다. 새 저장 키 `goodbye2026.memory-room.final-ten.v1`을 사용하며 이전 20문항·30문항 저장 키는 유지한다. 새 버전의 삭제 버튼은 새 버전 데이터만 초기화한다.
+- PDF는 표지와 최종 10개 질문 및 작성한 답변 전체를 포함한다. 가상 예시 PDF도 동일한 질문을 사용한다.
+
+1. Which moment from 2026 would you put in a memory orb, and why?
+2. Regardless of how it turned out, what choice are you proud you made in 2026?
+3. What did you try for the first time in 2026, and what surprised you about it?
+4. Who made your year a little better, and what would you like to thank them for?
+5. What ordinary little thing brought you comfort throughout the year?
+6. What can you handle better now than you could at the beginning of 2026?
+7. What experience changed your mind about something you once believed?
+8. What did you discover matters most to you, and what helped you realize it?
+9. What is one small promise you want to make to yourself for 2027?
+10. What would you like to say to the version of you who lived through 2026?
+
+## 질문 구성 변경 — v2.1 (이전 기록)
 
 - 기존 11~20번 ‘What I lost’ 전체를 제외한다. 기존 1~10번과 21~30번을 순서대로 유지하여 총 20문항으로 재번호화한다.
 - 질문 추첨, 진행률, 2026 보관함은 20개를 기준으로 하며 숫자마다 5개 슬롯을 둔다. 20개 답변을 완료하면 전체 Q&A PDF를 제공한다.

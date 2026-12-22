@@ -26,5 +26,8 @@ async function checkFolder(folder) {
   }
 }
 await checkFolder(dist);
-if (!html.includes('Complete 20 questions') || !html.includes('pdf-export.js')) throw Error('Missing PDF MVP');
+const questions = JSON.parse(html.match(/const QUESTIONS = (\[.*?\]);/)[1]);
+if (questions.length !== 10 || new Set(questions).size !== 10) throw Error('Expected final ten unique questions');
+if (!html.includes('Your 2026 memory room') || !html.includes('Your 2026, kept.')) throw Error('Incorrect year in room titles');
+if (!html.includes('Complete 10 questions') || !html.includes('pdf-export.js')) throw Error('Missing PDF MVP');
 console.log('Public build verified: portable relative URLs, all assets, HTML ids, JavaScript syntax and PDF-only MVP.');

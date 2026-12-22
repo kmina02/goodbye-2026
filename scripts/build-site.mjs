@@ -7,7 +7,7 @@ await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
 const source = await readFile(path.join(root, 'docs/memory-room.html'), 'utf8');
 let html = source.replaceAll('../output/pdf/goodbye-2026-sample.pdf', 'samples/goodbye-2026-sample.pdf');
-html = html.replace('</head>', '<meta name="description" content="Collect 20 memories of 2026. Reflect at your own pace and download your complete private PDF journal. Your answers stay in your browser.">\n</head>');
+html = html.replace('</head>', '<meta name="description" content="Collect 10 memories of 2026. Reflect at your own pace and download your complete private PDF journal. Your answers stay in your browser.">\n</head>');
 const assets = new Set([
   ...Array.from(source.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g), match => match[1]),
   ...Array.from(source.matchAll(/<link\b[^>]*\bhref="([^"]+\.(?:css|svg|ico))"/g), match => match[1]),

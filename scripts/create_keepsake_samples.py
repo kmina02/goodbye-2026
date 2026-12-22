@@ -109,7 +109,7 @@ def make_image(height):
         orb = Image.fromarray(rgba,'RGBA')
         image.alpha_composite(orb,(round(cx-size/2),round(cy-size/2)))
     draw = ImageDraw.Draw(image)
-    text_center(draw, '20 little memories, made of me.', int(height*(.69 if story else .79)),
+    text_center(draw, '10 little memories, made of me.', int(height*(.69 if story else .79)),
                 19, '#416d88')
     text_center(draw, 'some growing. some letting go. all a part of me.',
                 int(height*(.73 if story else .85)), 22, '#4e7088', serif=True, italic=True)
@@ -143,39 +143,7 @@ if __name__ == '__main__':
     from reportlab.lib.utils import simpleSplit
 
     questions = json.loads(re.search(r'const QUESTIONS = (\[.*?\]);', HTML, re.S).group(1))
-    answers = [
-        'I gained the courage to ask for help. One evening I finally told a friend that I was overwhelmed. Nothing dramatic changed overnight, but I stopped feeling I had to carry the year alone.\n\nThat conversation is one of the things I want to remember.',
-        'I chose to begin before I felt ready. I am proud that I gave myself a chance.',
-        'I went on my first solo weekend trip. I learned that I enjoy my own company more than I expected.',
-        'I discovered that I can be patient with beginners, including myself.',
-        'I felt most like myself while cooking dinner for friends, with the windows open and music playing.',
-        'I learned that I need unhurried mornings and relationships where I can speak honestly.',
-        'I became better at saying no without writing a long explanation.',
-        'A kind colleague and our weekly walks helped me find perspective.',
-        'A cancelled plan gave me a quiet afternoon that became the start of a new painting habit.',
-        'I want to keep the habit of noticing one ordinary good thing every day.',
-        'I lost some free time and the feeling that everything could happen at once.',
-        'I slowly lost touch with an old hobby because I never put it on the calendar.',
-        'I missed the ease of a friendship that changed when we moved to different cities.',
-        'I put off a class I wanted to take because I was afraid of being the oldest beginner.',
-        'I gave up one project so I could protect my sleep and show up for my family.',
-        'Saying yes too quickly often left me with too little time for the things I had already chosen.',
-        'Comparing my everyday life to someone else\'s highlights repeatedly drained me.',
-        'I became more willing to ask what a loss was teaching me instead of rushing to replace it.',
-        'I want to release the need to be impressive and reclaim time to make things just for fun.',
-        'I want to pause before making promises and leave more empty space in my week.',
-        'My curiosity stayed with me, even in the weeks when my energy was low.',
-        'I wanted to keep treating people gently and doing what I said I would do.',
-        'I started believing that consistency can look small and still matter.',
-        'Being the busiest person in the room stopped feeling important.',
-        'I know I want meaningful work, enough rest, and a life with room for people I love.',
-        'The biggest lesson was that asking for support is part of being capable.',
-        'I am less certain about my plans and more certain about what I value.',
-        'Time with people I can be myself around matters most because it makes everything else feel lighter.',
-        'I want to live at a pace that lets me notice my own life while it is happening.',
-        'Dear 2027 me: keep making room for the little things. You do not have to earn every quiet moment.',
-    ]
-    answers = answers[:10] + answers[20:]
+    answers = ['I would keep the evening I cooked dinner for my friends. The windows were open, the food was imperfect, and everyone stayed talking long after dessert.\n\nIt reminded me how much an ordinary evening can hold.', 'I chose to begin before I felt ready. I am proud that I gave myself a chance.', 'I went on my first solo weekend trip. I was surprised by how much I enjoyed my own company.', 'A kind colleague made my year better through our weekly walks. I want to thank her for listening without trying to fix everything.', 'Making tea and reading a few pages before bed gave my days a gentle ending.', 'I can say no more clearly now, without writing a long explanation or feeling I need to apologize for resting.', 'Asking for help during a difficult week changed my belief that being capable meant doing everything alone.', 'Time with people I can be myself around matters most. A quiet weekend with my family made that especially clear.', 'I promise to make a little time to paint each week, even when I do not have a finished picture to show for it.', 'You kept showing up, even on the days that felt ordinary or uncertain. Thank you for making room for the little things.']
     sample_dir = ROOT / 'docs/samples'
     (sample_dir / 'fictional-journal.json').write_text(json.dumps(
         {'questions': questions, 'answers': answers}, ensure_ascii=False, indent=2))
@@ -218,7 +186,7 @@ if __name__ == '__main__':
     for line in wrapped(answers[1],50,858):
         draw.text((104,y),line,font=font(50,True),fill='#24475f');y+=67
     draw.text((104,985),'Goodbye, 2026.',font=font(25,True,True),fill='#486b83')
-    draw.text((974,985),'FICTIONAL SAMPLE / G02',font=font(14),fill='#486b83',anchor='ra')
+    draw.text((974,985),'FICTIONAL SAMPLE / Q02',font=font(14),fill='#486b83',anchor='ra')
     image.convert('RGB').save(sample_dir/'goodbye-2026-sample.png')
 
     pdfmetrics.registerFont(TTFont('MemoryGeorgia',str(FONT_DIR/'Georgia.ttf')))
@@ -244,7 +212,7 @@ if __name__ == '__main__':
         qlines=simpleSplit(question,'MemoryGeorgia',16,432)
         if y-(len(qlines)*21.5+70)<60:
             pdf.showPage();y=begin_page()
-        label=['G','S'][index//10]+str(index%10+1).zfill(2)
+        label='Q'+str(index+1).zfill(2)
         pdf.setFont('MemoryArial',8);pdf.setFillColor(HexColor('#9b6b85'))
         pdf.drawString(54,y,label);y-=19
         pdf.setFont('MemoryGeorgia',16);pdf.setFillColor(HexColor('#3a2f42'))
@@ -260,4 +228,8 @@ if __name__ == '__main__':
                 pdf.drawString(54,y,line);y-=18
         y-=27
     pdf.showPage();pdf.save()
-    print('Updated samples: one selected share card; full 20-question private PDF.')
+    import pypdfium2 as pdfium
+    preview_pdf = pdfium.PdfDocument(str(pdf_path))
+    preview_pdf[1].render(scale=1.25).to_pil().save(sample_dir/'goodbye-2026-pdf-preview.png')
+    preview_pdf.close()
+    print('Updated samples: one selected share card; full 10-question private PDF and preview.')
