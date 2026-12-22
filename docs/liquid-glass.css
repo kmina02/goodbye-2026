@@ -396,3 +396,80 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,
 @media (max-width:720px) {
   .main { justify-content:flex-start; }
 }
+
+/* One quiet, book-like typeface across the room, controls and writing surfaces. */
+:root { --font-memory: Georgia, 'Times New Roman', serif; --serif:var(--font-memory); --sans:var(--font-memory); }
+body, button, input, textarea, select, svg text,
+.brand, .nav-count, .room-caption .tiny, .section-label, .count-big,
+.eyebrow, .mock-label, .help-button span, .intro-steps li span {
+  font-family:var(--font-memory);
+}
+body { font-size:15px; -webkit-text-size-adjust:100%; }
+.brand { font-weight:400; letter-spacing:-.6px; }
+.room-caption .tiny, .section-label, .eyebrow { letter-spacing:1.5px; }
+.collection-title, .room-caption h2 { font-weight:400; }
+textarea { font-size:16px; line-height:1.8; }
+.small-caption, .collection-description { font-size:14px; }
+.brand-mark { background:radial-gradient(circle at 30% 20%,#fff,#eadcfb9c 25%,#a27bc789 65%,#dac5ed90); }
+.brand-mark::after { background:#eee2ff94; }
+
+/* Phone layout: full-width scene, comfortable touch controls and a scrollable sheet. */
+@media (max-width:720px) {
+  .masthead { margin:12px 4% 0; height:auto; min-height:66px; padding:10px 14px; gap:8px; border-radius:24px; }
+  .brand { font-size:20px; gap:8px; white-space:nowrap; }
+  .brand-mark { width:24px; height:24px; flex:none; }
+  .mastnav .text-button { font-size:13px; padding:8px; min-height:44px; }
+  .nav-count { margin-left:3px; padding:2px 6px; font-size:12px; }
+  .main { padding:22px 4% 24px; }
+  .scene { display:flex; flex-direction:column; gap:26px; }
+  .room { max-width:540px; padding:0; }
+  .room-architecture { height:auto; aspect-ratio:5 / 3; }
+  .room-caption { margin-top:14px; }
+  .room-caption h2 { font-size:clamp(23px,6vw,29px); line-height:1.25; margin:8px 0 14px; }
+  .room-caption .tiny { font-size:11px; }
+  .room-caption .pill { min-height:52px; min-width:190px; font-size:16px; }
+  .small-caption { font-size:13px; margin:14px 0 0; }
+  .collection { width:100%; max-width:540px; margin:0 auto; padding:22px 18px; }
+  .section-label { font-size:10px; letter-spacing:1px; gap:8px; }
+  .collection-title { font-size:29px; margin:12px 0 8px; }
+  .collection-description { font-size:14px; line-height:1.65; }
+  .tray-wrap { margin-top:18px; }
+  .tray { display:block; width:100%; height:auto; }
+  .legend { flex-wrap:wrap; gap:8px 13px; font-size:12px; margin:16px 0; }
+  .collection-bottom { gap:10px; flex-wrap:wrap; padding-top:16px; }
+  .count-big { font-size:29px; }
+  .count-big small { font-size:13px; }
+  .collection-bottom .text-button { font-size:14px; min-height:44px; }
+  .scroll-note { font-size:10px; letter-spacing:.6px; }
+  .mvp-footer { font-size:12px; line-height:1.5; padding-top:8px; gap:4px; }
+  .guide { padding:18px 4%; padding-top:max(18px,env(safe-area-inset-top)); padding-bottom:max(18px,env(safe-area-inset-bottom)); }
+  .guide-inner { width:100%; max-width:440px; padding:28px 20px; }
+  .guide h2 { font-size:clamp(48px,14vw,64px); letter-spacing:-2px; }
+  .intro-steps { width:100%; gap:10px; }
+  .intro-steps li { font-size:13px; }
+  .guide small { font-size:12px; }
+  dialog, .long-dialog { width:calc(100% - 24px); max-width:540px; max-height:calc(100dvh - 24px); padding:0; border-radius:24px; overscroll-behavior:contain; }
+  .dialog-inner { padding:20px 18px max(20px,env(safe-area-inset-bottom)); }
+  .dialog-inner h2 { font-size:25px; line-height:1.35; overflow-wrap:anywhere; }
+  .dialog-inner .hint { font-size:14px; }
+  .input-label, .selected-emotion { font-size:13px; }
+  textarea { min-height:150px; padding:14px; scroll-margin-block:24px; }
+  .tones { width:100%; gap:5px; }
+  .tone { min-width:0; padding:10px 2px; min-height:70px; }
+  .tone span { font-size:11px; }
+  .dialog-actions { gap:10px; flex-wrap:wrap; }
+  .dialog-actions .pill { min-height:48px; font-size:15px; padding:12px 18px; }
+  .dialog-actions .text-button { font-size:14px; min-height:44px; }
+  .close { min-width:44px; min-height:44px; }
+  .memory-entry { padding:14px; }
+  .memory-entry strong { font-size:17px; }
+  .memory-entry small { font-size:12px; }
+  .toast { bottom:calc(var(--footer-height,80px) + 12px); }
+}
+@media (max-width:360px) {
+  .brand { font-size:18px; gap:6px; }
+  .brand-mark { width:20px; height:20px; }
+  .masthead { padding:8px 10px; }
+  .mastnav .text-button { font-size:12px; padding:6px; }
+  .collection { padding:20px 14px; }
+}

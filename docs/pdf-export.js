@@ -26,7 +26,7 @@
         await document.fonts.ready;
         const measuring = canvasOf(1528).getContext('2d');
         const pages = root.MemoryReportContent.paginate(entries, (text, type) => {
-          measuring.font = type === 'question' ? '32px Georgia, serif' : '24px system-ui, sans-serif';
+          measuring.font = type === 'question' ? '32px Georgia, serif' : '24px Georgia, serif';
           return measuring.measureText(text).width;
         });
         const images = [];
@@ -39,17 +39,17 @@
           status('Creating private journal page ' + (index + 1) + ' of ' + pages.length + '…');
           const canvas = canvasOf(1528), ctx = canvas.getContext('2d');
           ctx.fillStyle = '#fff9ef'; ctx.fillRect(0, 0, 1080, 1528);
-          ctx.fillStyle = '#947387'; ctx.font = '15px system-ui, sans-serif';
+          ctx.fillStyle = '#947387'; ctx.font = '15px Georgia, serif';
           ctx.fillText('GOODBYE, 2026  /  MY PRIVATE YEARBOOK', 108, 78);
           ctx.strokeStyle = '#d9c9c4'; ctx.beginPath(); ctx.moveTo(108, 105); ctx.lineTo(972, 105); ctx.stroke();
           ctx.textBaseline = 'top';
           for (const line of pages[index]) {
-            if (line.type === 'label') { ctx.font = '15px system-ui, sans-serif'; ctx.fillStyle = '#9b6b85'; }
+            if (line.type === 'label') { ctx.font = '15px Georgia, serif'; ctx.fillStyle = '#9b6b85'; }
             else if (line.type === 'question') { ctx.font = '32px Georgia, serif'; ctx.fillStyle = '#3a2f42'; }
-            else { ctx.font = '24px system-ui, sans-serif'; ctx.fillStyle = '#554a58'; }
+            else { ctx.font = '24px Georgia, serif'; ctx.fillStyle = '#554a58'; }
             ctx.fillText(line.text, 108, line.y);
           }
-          ctx.font = '14px system-ui, sans-serif'; ctx.fillStyle = '#947387';
+          ctx.font = '14px Georgia, serif'; ctx.fillStyle = '#947387';
           ctx.fillText((state.demo ? 'FICTIONAL SAMPLE  /  ' : 'PRIVATE  /  ')
             + (index + 1) + ' OF ' + pages.length, 108, 1472);
           await add(canvas);
