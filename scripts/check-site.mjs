@@ -26,5 +26,5 @@ async function checkFolder(folder) {
   }
 }
 await checkFolder(dist);
-if (!html.includes('Complete 30 questions') || !html.includes('pdf-export.js')) throw Error('Missing PDF MVP');
+if (!html.includes('Complete 20 questions') || !html.includes('pdf-export.js')) throw Error('Missing PDF MVP');
 console.log('Public build verified: portable relative URLs, all assets, HTML ids, JavaScript syntax and PDF-only MVP.');

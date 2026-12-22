@@ -5,20 +5,20 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { buildImagePdfPages } = require('../docs/keepsake-pdf.js');
 const zip = require('../docs/share-zip.js');
-const questions = Array.from({ length: 30 }, (_, index) => 'Question ' + (index + 1) + '?');
+const questions = Array.from({ length: 20 }, (_, index) => 'Question ' + (index + 1) + '?');
 const records = Object.fromEntries(questions.map((_, index) => [index,
   { text: 'My full private answer ' + index, color: index % 5 }]));
 
-test('private PDF model includes all thirty questions and all full answers in fixed question order', () => {
+test('private PDF model includes all twenty questions and all full answers in fixed question order', () => {
   const journal = content.privateJournal(questions, records);
-  assert.equal(journal.length, 30);
+  assert.equal(journal.length, 20);
   journal.forEach((entry, index) => {
     assert.equal(entry.question, questions[index]);
     assert.equal(entry.answer, records[index].text);
     assert.equal(entry.index, index);
   });
   assert.equal(journal[0].questionId, 'G01');
-  assert.equal(journal[29].questionId, 'S10');
+  assert.equal(journal[19].questionId, 'S10');
 });
 
 test('selected share cards exclude unselected answers and never contain the full-answer field', () => {
@@ -45,12 +45,12 @@ test('an empty selection exports no answers and invalid excerpts cannot be silen
 test('pagination preserves long Unicode answers, blank paragraphs and the last answer without clipping', () => {
   const long = ('한 해의 기억 🌷 together\n\n').repeat(100);
   const updated = { ...records, 0: { ...records[0], text: long },
-    29: { ...records[29], text: 'THE VERY LAST PRIVATE ANSWER' } };
+    19: { ...records[19], text: 'THE VERY LAST PRIVATE ANSWER' } };
   const entries = content.privateJournal(questions, updated);
   const pages = content.paginate(entries, text => Array.from(text).length * 15);
   assert.ok(pages.length > 3);
   const items = pages.flat();
-  for (let index = 0; index < 30; index += 1) {
+  for (let index = 0; index < 20; index += 1) {
     const answer = items.filter(item => item.index === index && item.type === 'answer')
       .map(item => item.text).join('');
     assert.equal(answer, updated[index].text.replaceAll('\n', ''));

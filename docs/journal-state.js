@@ -47,7 +47,20 @@
     const key = Object.keys(state.drafts).find(id => state.drafts[id].text.trim());
     return key === undefined ? null : Number(key);
   }
-  const api = { read, serialize, recordsValid, draftsValid, emptySharing, resumeQuestion };
+  // Legacy IDs 0–9 and 20–29 become 0–19. The legacy storage key stays untouched.
+  function migrateToTwenty(state) {
+    const mapId = id => id < 10 ? id : id >= 20 ? id - 10 : null;
+    function remap(values) {
+      return Object.fromEntries(Object.entries(values).flatMap(([key, value]) => {
+        const id = mapId(Number(key));
+        return id === null ? [] : [[id, value]];
+      }));
+    }
+    return { records: remap(state.records), drafts: remap(state.drafts),
+      current: state.current === null ? null : mapId(state.current),
+      sharing: { ...state.sharing, entries: remap(state.sharing.entries) } };
+  }
+  const api = { read, serialize, recordsValid, draftsValid, emptySharing, resumeQuestion, migrateToTwenty };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.MemoryJournalState = api;
 }(typeof globalThis !== 'undefined' ? globalThis : this));

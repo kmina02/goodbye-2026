@@ -45,3 +45,21 @@ test('an empty stored value is a fresh room, with no shared answers selected', (
   assert.deepEqual(fresh.sharing.entries, {});
   assert.equal(fresh.sharing.includeCover, false);
 });
+
+test('twenty-question migration keeps answers attached to their original prompts', () => {
+  const state = require('../docs/journal-state.js');
+  const original = { records: { 0: { text: 'First', color: 0 }, 10: { text: 'Removed', color: 1 },
+    20: { text: 'Stayed', color: 2 }, 29: { text: 'Future', color: 3 } },
+    drafts: { 21: { text: 'My values', color: null }, 15: { text: 'Old draft', color: 0 } },
+    current: 21, sharing: state.emptySharing() };
+  const before = JSON.stringify(original);
+  const updated = state.migrateToTwenty(original);
+  assert.deepEqual(Object.keys(updated.records), ['0', '10', '19']);
+  assert.equal(updated.records[10].text, 'Stayed');
+  assert.equal(updated.records[19].text, 'Future');
+  assert.equal(updated.drafts[11].text, 'My values');
+  assert.equal(updated.current, 11);
+  assert.equal(JSON.stringify(original), before);
+  assert.equal(state.migrateToTwenty({ ...original, current: 15 }).current, null);
+  assert.deepEqual(state.read(state.serialize(updated)), updated);
+});

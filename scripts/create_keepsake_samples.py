@@ -109,7 +109,7 @@ def make_image(height):
         orb = Image.fromarray(rgba,'RGBA')
         image.alpha_composite(orb,(round(cx-size/2),round(cy-size/2)))
     draw = ImageDraw.Draw(image)
-    text_center(draw, '30 little memories, made of me.', int(height*(.69 if story else .79)),
+    text_center(draw, '20 little memories, made of me.', int(height*(.69 if story else .79)),
                 19, '#416d88')
     text_center(draw, 'some growing. some letting go. all a part of me.',
                 int(height*(.73 if story else .85)), 22, '#4e7088', serif=True, italic=True)
@@ -175,6 +175,7 @@ if __name__ == '__main__':
         'I want to live at a pace that lets me notice my own life while it is happening.',
         'Dear 2027 me: keep making room for the little things. You do not have to earn every quiet moment.',
     ]
+    answers = answers[:10] + answers[20:]
     sample_dir = ROOT / 'docs/samples'
     (sample_dir / 'fictional-journal.json').write_text(json.dumps(
         {'questions': questions, 'answers': answers}, ensure_ascii=False, indent=2))
@@ -243,7 +244,7 @@ if __name__ == '__main__':
         qlines=simpleSplit(question,'MemoryGeorgia',16,432)
         if y-(len(qlines)*21.5+70)<60:
             pdf.showPage();y=begin_page()
-        label=['G','L','S'][index//10]+str(index%10+1).zfill(2)
+        label=['G','S'][index//10]+str(index%10+1).zfill(2)
         pdf.setFont('MemoryArial',8);pdf.setFillColor(HexColor('#9b6b85'))
         pdf.drawString(54,y,label);y-=19
         pdf.setFont('MemoryGeorgia',16);pdf.setFillColor(HexColor('#3a2f42'))
@@ -259,4 +260,4 @@ if __name__ == '__main__':
                 pdf.drawString(54,y,line);y-=18
         y-=27
     pdf.showPage();pdf.save()
-    print('Updated samples: one selected share card; full 30-question private PDF.')
+    print('Updated samples: one selected share card; full 20-question private PDF.')

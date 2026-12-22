@@ -28,11 +28,11 @@
     return result;
   }
   function questionId(index) {
-    return ['G', 'L', 'S'][Math.floor(index / 10)] + String(index % 10 + 1).padStart(2, '0');
+    return ['G', 'S'][Math.floor(index / 10)] + String(index % 10 + 1).padStart(2, '0');
   }
   function privateJournal(questions, records) {
-    if (questions.length !== 30 || questions.some((_, index) => !records[index]?.text.trim())) {
-      throw new Error('Keep all 30 memories before creating the complete journal.');
+    if (questions.length !== 20 || questions.some((_, index) => !records[index]?.text.trim())) {
+      throw new Error('Keep all 20 memories before creating the complete journal.');
     }
     return questions.map((question, index) => ({ index, questionId: questionId(index),
       question, answer: records[index].text, color: records[index].color }));

@@ -13,7 +13,7 @@
   function create({ getState, flushSave, makeCover, download }) {
     const status = text => { $('reportStatus').textContent = text; };
     function lock(value) {
-      $('pdfReport').disabled = value || Object.keys(getState().records).length !== 30;
+      $('pdfReport').disabled = value || Object.keys(getState().records).length !== 20;
     }
     async function exportPrivatePdf() {
       if (!$('pdfConsent').checked) { status('Confirm that the private PDF includes all of your full answers.'); $('pdfConsent').focus(); return; }
@@ -57,7 +57,7 @@
         const bytes = root.MemoryKeepsakePdf.buildImagePdfPages(images);
         download(new Blob([bytes], { type: 'application/pdf' }),
           'goodbye-2026-private-journal' + (state.demo ? '-sample' : '') + '.pdf');
-        status('Your private PDF includes the cover, all 30 questions and every complete saved answer.');
+        status('Your private PDF includes the cover, all 20 questions and every complete saved answer.');
       } catch { status('Could not create the PDF. All of your saved answers remain here; please try again.'); }
       finally { lock(false); }
     }

@@ -61,10 +61,10 @@ function samplePath(data) {
 
 const positions = paths.flatMap((data, digit) => fractions[digit].map(samplePath(data)));
 
-test('2026 has exactly 30 unique positions arranged 7 / 8 / 7 / 8', () => {
-  assert.deepEqual(fractions.map(values => values.length), [7, 8, 7, 8]);
-  assert.equal(positions.length, 30);
-  assert.equal(new Set(positions.map(point => JSON.stringify(point))).size, 30);
+test('2026 has exactly 20 unique positions arranged 5 / 5 / 5 / 5', () => {
+  assert.deepEqual(fractions.map(values => values.length), [5, 5, 5, 5]);
+  assert.equal(positions.length, 20);
+  assert.equal(new Set(positions.map(point => JSON.stringify(point))).size, 20);
 });
 
 test('larger collected orbs fill the grooves without overlapping or leaving the viewBox', () => {
