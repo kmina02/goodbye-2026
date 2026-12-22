@@ -1,0 +1,12 @@
+{
+  "name": "goodbye-2026",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A private-in-your-browser 2026 reflection and PDF journal",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "build": "node scripts/build-site.mjs",
+    "check": "node scripts/check-site.mjs"
+  }
+}
