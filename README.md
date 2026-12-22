@@ -1,5 +1,9 @@
 # Goodbye, 2026
 
+**Live site:** https://kmina02.github.io/goodbye-2026/
+
+**Repository:** https://github.com/kmina02/goodbye-2026
+
 A reflection website: draw a question from the memory dispenser, write and keep an answer, and collect 30 memories in a glowing **2026** tray. Download a PDF with the cover, all questions and every full saved answer.
 
 ## Run and verify
