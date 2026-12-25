@@ -61,7 +61,7 @@ POSITIONS = [at(f) for (_, at), fractions in zip(GEOMETRY, FRACTIONS) for f in f
 
 
 def font(size, serif=False, italic=False):
-    name = 'Georgia Italic.ttf' if italic else 'Georgia.ttf' if serif else 'Arial.ttf'
+    name = 'Georgia Italic.ttf' if italic else 'Georgia.ttf'
     return ImageFont.truetype(str(FONT_DIR / name), size)
 
 
@@ -73,24 +73,24 @@ def make_image(height):
     width = 1080
     yy, xx = np.mgrid[0:height, 0:width]
     glow = np.exp(-((xx-540)**2/(580**2)+(yy-height*.48)**2/(height*.4)**2))
-    colors = np.array([218, 234, 244]) + glow[:, :, None] * np.array([17, 15, 10])
+    colors = np.array([237, 230, 246]) + glow[:, :, None] * np.array([12, 12, 9])
     image = Image.fromarray(colors.astype('uint8'), 'RGB').convert('RGBA')
     draw = ImageDraw.Draw(image)
     story = height > 1080
     text_center(draw, 'MY LITTLE MEMORY COLLECTION', int(height*(.23 if story else .17)),
-                16, '#426b87')
+                16, '#725b87')
     text_center(draw, 'Goodbye, 2026.', int(height*(.31 if story else .285)),
-                76, '#24475f', serif=True, italic=True)
+                76, '#4b365f', serif=True, italic=True)
     scale = 1.48
     left = (width-620*scale)/2
     top = height*(.44 if story else .42)
     for points, _ in GEOMETRY:
         line = [(round(left+x*scale), round(top+y*scale)) for x, y in points]
         draw.line(line, fill='#ffffff', width=round(46*scale), joint='curve')
-        draw.line(line, fill='#bfdce8', width=round(44*scale), joint='curve')
+        draw.line(line, fill='#dbc9ed', width=round(44*scale), joint='curve')
         for p in (line[0], line[-1]):
             rr = 22*scale
-            draw.ellipse((p[0]-rr, p[1]-rr, p[0]+rr, p[1]+rr), fill='#bfdce8')
+            draw.ellipse((p[0]-rr, p[1]-rr, p[0]+rr, p[1]+rr), fill='#dbc9ed')
     for index, (x, y) in enumerate(POSITIONS):
         cx, cy = left+x*scale, top+y*scale
         radius = 21*scale
@@ -110,11 +110,11 @@ def make_image(height):
         image.alpha_composite(orb,(round(cx-size/2),round(cy-size/2)))
     draw = ImageDraw.Draw(image)
     text_center(draw, '10 little memories, made of me.', int(height*(.69 if story else .79)),
-                19, '#416d88')
+                19, '#725b87')
     text_center(draw, 'some growing. some letting go. all a part of me.',
-                int(height*(.73 if story else .85)), 22, '#4e7088', serif=True, italic=True)
+                int(height*(.73 if story else .85)), 22, '#725b87', serif=True, italic=True)
     text_center(draw, 'FICTIONAL SAMPLE - NO PERSONAL ANSWERS', int(height*.91),
-                14, '#426b87')
+                14, '#725b87')
     return image.convert('RGB')
 
 
@@ -148,11 +148,11 @@ if __name__ == '__main__':
     (sample_dir / 'fictional-journal.json').write_text(json.dumps(
         {'questions': questions, 'answers': answers}, ensure_ascii=False, indent=2))
 
-    image = Image.new('RGB', (1080, 1080), '#deedf6')
+    image = Image.new('RGB', (1080, 1080), '#ede6f6')
     draw = ImageDraw.Draw(image)
-    draw.rounded_rectangle((48, 48, 1032, 1032), radius=46, fill='#eaf5fa', outline='#ffffff', width=2)
-    draw.rounded_rectangle((55, 55, 1025, 1025), radius=40, outline='#f6fdff', width=1)
-    draw.text((104, 150), 'A LITTLE PIECE OF MY 2026', font=font(17), fill='#486b83')
+    draw.rounded_rectangle((48, 48, 1032, 1032), radius=46, fill='#faf6ff', outline='#ffffff', width=2)
+    draw.rounded_rectangle((55, 55, 1025, 1025), radius=40, outline='#ffffff', width=1)
+    draw.text((104, 150), 'A LITTLE PIECE OF MY 2026', font=font(17), fill='#725b87')
     circle_size = 108
     sy, sx = np.mgrid[0:circle_size, 0:circle_size]
     nx, ny = (sx-circle_size/2)/52, (sy-circle_size/2)/52
@@ -181,16 +181,16 @@ if __name__ == '__main__':
         return lines
     y=285
     for line in wrapped(questions[1],32,745):
-        draw.text((104,y),line,font=font(32,True),fill='#24475f');y+=43
+        draw.text((104,y),line,font=font(32,True),fill='#4b365f');y+=43
     y+=52
     for line in wrapped(answers[1],50,858):
-        draw.text((104,y),line,font=font(50,True),fill='#24475f');y+=67
-    draw.text((104,985),'Goodbye, 2026.',font=font(25,True,True),fill='#486b83')
-    draw.text((974,985),'FICTIONAL SAMPLE / Q02',font=font(14),fill='#486b83',anchor='ra')
+        draw.text((104,y),line,font=font(50,True),fill='#4b365f');y+=67
+    draw.text((104,985),'Goodbye, 2026.',font=font(25,True,True),fill='#725b87')
+    draw.text((974,985),'FICTIONAL SAMPLE / Q02',font=font(14),fill='#725b87',anchor='ra')
     image.convert('RGB').save(sample_dir/'goodbye-2026-sample.png')
 
     pdfmetrics.registerFont(TTFont('MemoryGeorgia',str(FONT_DIR/'Georgia.ttf')))
-    pdfmetrics.registerFont(TTFont('MemoryArial',str(FONT_DIR/'Arial.ttf')))
+    pdfmetrics.registerFont(TTFont('MemoryArial',str(FONT_DIR/'Georgia.ttf')))
     pdf_path=ROOT/'output/pdf/goodbye-2026-sample.pdf'
     pdf=canvas.Canvas(str(pdf_path),pagesize=(540,960))
     pdf.setTitle('Goodbye, 2026 - Full Private Journal - Fictional Sample')
@@ -201,10 +201,12 @@ if __name__ == '__main__':
         global page
         page+=1
         pdf.setPageSize((540,764))
-        pdf.setFillColor(HexColor('#fff9ef'));pdf.rect(0,0,540,764,fill=1,stroke=0)
-        pdf.setFillColor(HexColor('#947387'));pdf.setFont('MemoryArial',7.5)
+        pdf.setFillColor(HexColor('#ede6f6'));pdf.rect(0,0,540,764,fill=1,stroke=0)
+        pdf.setFillColor(HexColor('#faf6ff'));pdf.setStrokeColor(HexColor('#ffffff'))
+        pdf.roundRect(27,44,486,656,14,fill=1,stroke=1)
+        pdf.setFillColor(HexColor('#725b87'));pdf.setFont('MemoryArial',7.5)
         pdf.drawString(54,725,'GOODBYE, 2026 / MY PRIVATE YEARBOOK / FICTIONAL SAMPLE')
-        pdf.setStrokeColor(HexColor('#d9c9c4'));pdf.line(54,711,486,711)
+        pdf.setStrokeColor(HexColor('#d8c6e8'));pdf.line(54,711,486,711)
         pdf.drawString(54,27,'FICTIONAL SAMPLE / PRIVATE JOURNAL / PAGE '+str(page))
         return 684
     y=begin_page()
@@ -213,18 +215,18 @@ if __name__ == '__main__':
         if y-(len(qlines)*21.5+70)<60:
             pdf.showPage();y=begin_page()
         label='Q'+str(index+1).zfill(2)
-        pdf.setFont('MemoryArial',8);pdf.setFillColor(HexColor('#9b6b85'))
+        pdf.setFont('MemoryArial',8);pdf.setFillColor(HexColor('#9870bd'))
         pdf.drawString(54,y,label);y-=19
-        pdf.setFont('MemoryGeorgia',16);pdf.setFillColor(HexColor('#3a2f42'))
+        pdf.setFont('MemoryGeorgia',16);pdf.setFillColor(HexColor('#4b365f'))
         for line in qlines:pdf.drawString(54,y,line);y-=21.5
         y-=11
         for paragraph in answer.split('\n'):
             for line in simpleSplit(paragraph,'MemoryArial',12,432) or ['']:
                 if y-18<60:
                     pdf.showPage();y=begin_page()
-                    pdf.setFont('MemoryArial',8);pdf.setFillColor(HexColor('#9b6b85'))
+                    pdf.setFont('MemoryArial',8);pdf.setFillColor(HexColor('#9870bd'))
                     pdf.drawString(54,y,label+' / CONTINUED');y-=23
-                pdf.setFont('MemoryArial',12);pdf.setFillColor(HexColor('#554a58'))
+                pdf.setFont('MemoryArial',12);pdf.setFillColor(HexColor('#554565'))
                 pdf.drawString(54,y,line);y-=18
         y-=27
     pdf.showPage();pdf.save()
